@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Crop Recommendation System</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="static/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-seedling"></i> CropGuide</div>
+        <div class="nav-links">
+            <a href="/"><i class="fas fa-home"></i> Home</a>
+            <a href="/predict"><i class="fas fa-chart-line"></i> Predict</a>
+            <a href="/profile" class="active"><i class="fas fa-user"></i> Profile</a>
+            <a href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>User Profile</h1>
+        <div class="profile-container">
+            <div class="profile-sidebar">
+                <div class="profile-image">
+                    <img src="static/images/default-avatar.png" alt="Profile Picture">
+                    <button class="change-photo-btn">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                </div>
+                <div class="user-info">
+                    <h2>John Doe</h2>
+                    <p class="user-type">Farmer</p>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">15</span>
+                        <span class="stat-label">Predictions</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">8</span>
+                        <span class="stat-label">Crops</span>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-content">
+                <div class="profile-section">
+                    <h3>Personal Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Full Name</label>
+                            <p>John Doe</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Email</label>
+                            <p>john@example.com</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Location</label>
+                            <p>Agricultural Region</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Member Since</label>
+                            <p>January 2023</p>
+                        </div>
+                    </div>
+                    <button class="edit-btn">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                </div>
+                <div class="profile-section">
+                    <h3>Recent Predictions</h3>
+                    <div class="predictions-list">
+                        <div class="prediction-item">
+                            <div class="prediction-info">
+                                <h4>Rice</h4>
+                                <p>Predicted on: 2023-08-15</p>
+                            </div>
+                            <a href="#" class="view-btn">View Details</a>
+                        </div>
+                        <div class="prediction-item">
+                            <div class="prediction-info">
+                                <h4>Wheat</h4>
+                                <p>Predicted on: 2023-08-10</p>
+                            </div>
+                            <a href="#" class="view-btn">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

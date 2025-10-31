@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - Crop Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='result.css') }}">
+    <style>
+        .result-section {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            max-height: 60vh; /* Limiting the height to 60% of the viewport height */
+            overflow-y: auto; /* Enabling vertical scrolling */
+        }
+
+        .result-card {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .crop-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2e8b57;
+        }
+
+        .crop-info p {
+            font-size: 1em;
+            margin: 5px 0;
+        }
+
+        .action-buttons {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .primary-btn, .secondary-btn {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .primary-btn {
+            background-color: #2e8b57;
+            color: white;
+            border: none;
+        }
+
+        .secondary-btn {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        @media print {
+    .result-section {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .navbar, .action-buttons {
+        display: none; /* Optional: hides navbar and buttons in print */
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">CropGuide</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/predict">Predict</a>
+            <a href="/profile">Profile</a>
+            <a href="/contact">Contact</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Your Crop Recommendations</h1>
+        <div class="result-section">
+
+            {% for crop in recommendations %}
+            <div class="result-card">
+                <div class="crop-name">{{ loop.index }}. {{ crop.name }}</div>
+                <div class="crop-info">
+                    <p><strong>Confidence:</strong> {{ crop.probability }}%</p>
+                    <p><strong>Expected Yield:</strong> {{ crop.yield }} kg/ha</p>
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="action-buttons">
+                <a href="/predict" class="secondary-btn">New Prediction</a>
+                <button class="primary-btn" onclick="window.print()">Save Results</button>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

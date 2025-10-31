@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Prediction - Crop Recommendation System</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="static/predict.css">
+    <style>
+        h1 {
+            text-align: center;
+            color: darkgreen;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-seedling"></i>
+            <span>CropGuide</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="active"><i class="fas fa-home"></i> Home</a>
+            <a href="/predict"><i class="fas fa-chart-line"></i> Predict</a>
+            <a href="/features"><i class="fas fa-star"></i> Features</a>
+            <a href="/workflow"><i class="fas fa-tasks"></i> Workflow</a>
+            <a href="/profile"><i class="fas fa-user"></i> Profile</a>
+            <a href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Crop Prediction</h1>
+        <div class="content">
+            <form class="prediction-form" action="/predict_result" method="POST">
+                <!-- Nitrogen Content -->
+                <div class="form-group">
+                    <label for="nitrogen">Nitrogen Content (kg/ha) (10-300):</label>
+                    <input type="number" id="nitrogen" name="nitrogen" min="10" max="300" required>
+                    <span class="input-hint">Recommended range: 10-300 kg/ha</span>
+                </div>
+
+                <!-- Phosphorus Content -->
+                <div class="form-group">
+                    <label for="phosphorus">Phosphorus Content (kg/ha) (5-250):</label>
+                    <input type="number" id="phosphorus" name="phosphorus" min="5" max="250" required>
+                    <span class="input-hint">Recommended range: 5-250 kg/ha</span>
+                </div>
+
+                <!-- Potassium Content -->
+                <div class="form-group">
+                    <label for="potassium">Potassium Content (kg/ha) (5-200):</label>
+                    <input type="number" id="potassium" name="potassium" min="5" max="200" required>
+                    <span class="input-hint">Recommended range: 5-200 kg/ha</span>
+                </div>
+
+                   <!-- pH Level -->
+                   <div class="form-group">
+                    <label for="ph">pH Level (0-14):</label>
+                    <input type="number" id="ph" name="ph" step="0.1" min="0" max="14" required>
+                    <span class="input-hint">Valid range: 0-14 (7 is neutral)</span>
+                </div>
+
+                 <!-- Rainfall -->
+                 <div class="form-group">
+                    <label for="rainfall">Rainfall (mm) (0-5000):</label>
+                    <input type="number" id="rainfall" name="rainfall" min="0" max="5000" required>
+                    <span class="input-hint">Typical range: 0-5000 mm/year</span>
+                </div>
+
+                   <!-- Temperature -->
+                   <div class="form-group">
+                    <label for="temperature">Temperature (°C) (0-50):</label>
+                    <input type="number" id="temperature" name="temperature" step="0.1" min="0" max="50" required>
+                    <span class="input-hint">Valid range: 0-50°C</span>
+                </div>
+
+                  <!-- Humidity -->
+                  <div class="form-group">
+                    <label for="humidity">Humidity (%) (0-100):</label>
+                    <input type="number" id="humidity" name="humidity" min="0" max="100" required>
+                    <span class="input-hint">Valid range: 0-100%</span>
+                </div>
+
+             
+
+               
+
+             
+
+              
+
+                <!-- Season -->
+                <div class="form-group season-group">
+                    <label for="season">Growing Season:</label>
+                    <select name="season" id="season" required>
+                        <option value="Kharif">Kharif (July-October)</option>
+                        <option value="Rabi">Rabi (October-March)</option>
+                        <option value="Summer">Summer (March-June)</option>
+                        <option value="Winter">Winter (December-March)</option>
+                        <option value="Autumn">Autumn (September-November)</option>
+                        <option value="Whole Year">Whole Year</option>
+                    </select>
+                </div>
+
+                <!-- State Selection -->
+                <div class="form-group state-group">
+                    <label for="state">Select State:</label>
+                    <select name="state" id="state" required>
+                        <option value="">Select your state</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                        <option value="Assam">Assam</option>
+                        <option value="Bihar">Bihar</option>
+                        <option value="Chhattisgarh">Chhattisgarh</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="Haryana">Haryana</option>
+                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                        <option value="Jharkhand">Jharkhand</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Manipur">Manipur</option>
+                        <option value="Meghalaya">Meghalaya</option>
+                        <option value="Mizoram">Mizoram</option>
+                        <option value="Nagaland">Nagaland</option>
+                        <option value="Odisha">Odisha</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                        <option value="Sikkim">Sikkim</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Tripura">Tripura</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="Uttarakhand">Uttarakhand</option>
+                        <option value="West Bengal">West Bengal</option>
+                    </select>
+                    <span class="input-hint">Select your state for region-specific recommendations</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="predict-btn">Get Recommendation</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,262 @@
+/* === Base Layout Fix for Scrolling === */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+/* Scroll fix for long content */
+body {
+    overflow-y: auto;
+}
+
+/* === Container === */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* === Content Box === */
+.content {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+/* Add or modify the navbar styling */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: #305431; /* or your preferred color */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Adjust content to avoid hiding behind navbar */
+.container {
+    margin-top: 80px; /* slightly more than navbar height */
+}
+
+
+/* === Heading === */
+h1 {
+    color: #2c5530;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.2rem;
+    position: relative;
+}
+h1::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #2c5530;
+    margin: 0.5rem auto;
+    border-radius: 2px;
+}
+
+/* === Form Grid === */
+.prediction-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+/* === Form Group === */
+.form-group {
+    position: relative;
+    margin-bottom: 1.5rem;
+    animation: fadeIn 0.5s ease-out forwards;
+}
+.form-group:nth-child(1) { animation-delay: 0.1s; }
+.form-group:nth-child(2) { animation-delay: 0.2s; }
+.form-group:nth-child(3) { animation-delay: 0.3s; }
+.form-group:nth-child(4) { animation-delay: 0.4s; }
+.form-group:nth-child(5) { animation-delay: 0.5s; }
+.form-group:nth-child(6) { animation-delay: 0.6s; }
+.form-group:nth-child(7) { animation-delay: 0.7s; }
+
+/* === Label === */
+.form-group label {
+    display: block;
+    margin-bottom: 0.8rem;
+    color: #2c5530;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: help;
+}
+
+/* === Input Field === */
+.form-group input {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e0e8e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #f8faf8;
+}
+.form-group input:focus {
+    border-color: #2c5530;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(44, 85, 48, 0.1);
+    background: white;
+}
+input:invalid:not(:placeholder-shown) {
+    border-color: #ff6b6b;
+}
+input:valid:not(:placeholder-shown) {
+    border-color: #2c5530;
+}
+
+/* === Input Hints === */
+.input-hint {
+    display: block;
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 0.3rem;
+    font-style: italic;
+}
+input:invalid + .input-hint {
+    color: #ff4444;
+}
+input:hover + .tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* === Tooltip === */
+.tooltip {
+    position: absolute;
+    background: #333;
+    color: white;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+/* === Select Fields === */
+select {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e0e8e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #f8faf8;
+    color: #333;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%232c5530' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: calc(100% - 1rem) center;
+    padding-right: 2.5rem;
+}
+select:focus {
+    border-color: #2c5530;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(44, 85, 48, 0.1);
+    background-color: white;
+}
+select:required:invalid {
+    color: #666;
+}
+option[value=""][disabled] {
+    display: none;
+}
+
+/* === Select Group Styles === */
+.state-group,
+.season-group {
+    grid-column: 1 / -1;
+    max-width: 400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* === Number Arrow Fix === */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    opacity: 1;
+    height: 30px;
+    cursor: pointer;
+}
+
+/* === Predict Button === */
+.predict-btn {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #2c5530 0%, #3a703f 100%);
+    color: white;
+    border: none;
+    padding: 1.2rem 2rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 2rem auto 0;
+}
+.predict-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(44, 85, 48, 0.3);
+}
+.predict-btn:active {
+    transform: translateY(0);
+}
+
+/* === Animation === */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .content {
+        padding: 1.5rem;
+    }
+    .prediction-form {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    .form-group input,
+    select {
+        padding: 0.8rem;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+}
